@@ -25,13 +25,12 @@ export default function ContentSection() {
     <section className="py-16 md:py-32" id="about">
       <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-12">
         <ScrollView>
-          <h2 className="text-balance text-4xl font-medium lg:text-5xl text-center">
-            About Me
-          </h2>
-        </ScrollView>
+          <div className="space-y-8 md:space-y-12">
+            <h2 className="text-balance text-4xl font-medium lg:text-5xl text-center">
+              About Me
+            </h2>
 
-        <ScrollView delay={0.1}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
             <div className="md:col-span-1 flex justify-center">
               <Image
                 src="/images/parth.jpg"
@@ -51,9 +50,7 @@ export default function ContentSection() {
               </p>
             </div>
           </div>
-        </ScrollView>
 
-        <ScrollView delay={0.2}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
             {/* Skills Section */}
             <div className="space-y-6 p-6 rounded-2xl bg-gray-50 dark:bg-gray-900/50">
@@ -90,6 +87,7 @@ export default function ContentSection() {
                 ))}
               </div>
             </div>
+          </div>
           </div>
         </ScrollView>
       </div>

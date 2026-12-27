@@ -32,7 +32,7 @@ export function InView({
   as = 'div',
 }: InViewProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, viewOptions);
+  const isInView = useInView(ref, { once: true, ...viewOptions });
 
   const MotionComponent = motion[as as keyof typeof motion] as typeof as;
 

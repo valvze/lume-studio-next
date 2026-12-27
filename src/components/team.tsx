@@ -6,6 +6,13 @@ import { Award, Medal, Trophy, Calendar } from "lucide-react";
 
 const volunteering = [
   {
+    role: "Treasurer",
+    organization: "James Cook University Medical Students Association",
+    period: "November 2026 - Present",
+    description:
+      "Responsible for managing the financial affairs in the 2027 calendar year",
+  },
+  {
     role: "IT Officer",
     organization: "James Cook University Medical Students Association",
     period: "November 2024 - Present",
@@ -63,92 +70,80 @@ export default function TeamSection() {
       <div className="mx-auto max-w-5xl px-6 space-y-16">
         {/* Volunteering Section */}
         <div className="space-y-8">
-          <ScrollView>
-            <div className="text-center">
-              <h2 className="text-3xl font-bold sm:text-4xl">Volunteering & Leadership</h2>
-              <p className="mt-4 text-muted-foreground">
-                Contributing to the community through leadership roles and meaningful volunteerism.
-              </p>
-            </div>
-          </ScrollView>
+          <div className="text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Volunteering & Leadership</h2>
+            <p className="mt-4 text-muted-foreground">
+              Contributing to the community through leadership roles and meaningful volunteerism.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {volunteering.map((item, index) => (
-              <ScrollView key={item.role} delay={index * 0.1}>
-                <div className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
-                  <div className="space-y-3">
-                    <h3 className="text-lg font-semibold">{item.role}</h3>
-                    <p className="text-primary text-sm font-medium">{item.organization}</p>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Calendar className="size-4" />
-                      <span>{item.period}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">{item.description}</p>
+            {volunteering.map((item) => (
+              <div key={item.role} className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold">{item.role}</h3>
+                  <p className="text-primary text-sm font-medium">{item.organization}</p>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Calendar className="size-4" />
+                    <span>{item.period}</span>
                   </div>
+                  <p className="text-sm text-muted-foreground">{item.description}</p>
                 </div>
-              </ScrollView>
+              </div>
             ))}
           </div>
         </div>
 
         {/* Certifications Section */}
         <div className="space-y-8">
-          <ScrollView>
-            <div className="text-center">
-              <h2 className="text-3xl font-bold sm:text-4xl">Certifications</h2>
-            </div>
-          </ScrollView>
+          <div className="text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Certifications</h2>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {certifications.map((cert, index) => (
-              <ScrollView key={cert.name} delay={index * 0.1}>
-                <div className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
-                  <div className="flex items-start gap-4">
-                    <div className="p-2 rounded-lg bg-primary/10">
-                      <Award className="size-6 text-primary" />
-                    </div>
-                    <div className="space-y-2">
-                      <h3 className="font-semibold">{cert.name}</h3>
-                      <p className="text-sm text-primary">{cert.issuer}</p>
-                      <p className="text-sm text-muted-foreground">{cert.date}</p>
-                      <p className="text-sm text-muted-foreground">{cert.description}</p>
-                    </div>
+            {certifications.map((cert) => (
+              <div key={cert.name} className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
+                <div className="flex items-start gap-4">
+                  <div className="p-2 rounded-lg bg-primary/10">
+                    <Award className="size-6 text-primary" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-semibold">{cert.name}</h3>
+                    <p className="text-sm text-primary">{cert.issuer}</p>
+                    <p className="text-sm text-muted-foreground">{cert.date}</p>
+                    <p className="text-sm text-muted-foreground">{cert.description}</p>
                   </div>
                 </div>
-              </ScrollView>
+              </div>
             ))}
           </div>
         </div>
 
         {/* Awards Section */}
         <div className="space-y-8">
-          <ScrollView>
-            <div className="text-center">
-              <h2 className="text-3xl font-bold sm:text-4xl">Awards & Recognition</h2>
-            </div>
-          </ScrollView>
+          <div className="text-center">
+            <h2 className="text-3xl font-bold sm:text-4xl">Awards & Recognition</h2>
+          </div>
 
-          <ScrollView delay={0.1}>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {awards.map((award, index) => (
-                <div
-                  key={award.name}
-                  className="border rounded-2xl p-6 text-center hover:bg-white dark:hover:bg-gray-900/50 transition-colors"
-                >
-                  <div className="flex justify-center mb-4">
-                    <div className="p-3 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
-                      <Trophy className="size-6 text-yellow-600 dark:text-yellow-400" />
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {awards.map((award) => (
+              <div
+                key={award.name}
+                className="border rounded-2xl p-6 text-center hover:bg-white dark:hover:bg-gray-900/50 transition-colors"
+              >
+                <div className="flex justify-center mb-4">
+                  <div className="p-3 rounded-full bg-yellow-100 dark:bg-yellow-900/30">
+                    <Trophy className="size-6 text-yellow-600 dark:text-yellow-400" />
                   </div>
-                  <h3 className="font-semibold">{award.name}</h3>
-                  <p className="text-sm text-primary mt-1">{award.issuer}</p>
-                  {award.date && (
-                    <p className="text-xs text-muted-foreground mt-1">{award.date}</p>
-                  )}
                 </div>
-              ))}
-            </div>
-          </ScrollView>
+                <h3 className="font-semibold">{award.name}</h3>
+                <p className="text-sm text-primary mt-1">{award.issuer}</p>
+                {award.date && (
+                  <p className="text-xs text-muted-foreground mt-1">{award.date}</p>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

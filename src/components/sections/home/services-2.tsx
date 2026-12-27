@@ -9,24 +9,24 @@ export default function ExperienceSection() {
   return (
     <section className="py-16 md:py-32" id="experience">
       <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16">
-        <div className="relative z-10 mx-auto max-w-xl space-y-6 text-center">
-          <ScrollView>
+        <ScrollView>
+          <div className="relative z-10 mx-auto max-w-xl space-y-6 text-center">
             <h2 className="text-4xl font-medium lg:text-5xl">
               Professional Experience
             </h2>
-          </ScrollView>
-          <ScrollView delay={0.2}>
             <p className="text-muted-foreground">
               A journey through healthcare, education, technology, and customer
               service — building skills that bridge multiple disciplines.
             </p>
-          </ScrollView>
-        </div>
+          </div>
+        </ScrollView>
         <div className="mt-12 md:mt-24">
           <div className="space-y-10">
             {EXPERIENCE_LIST.map((experience, index) => (
-              <ScrollView key={experience.title + index} delay={index * 0.1}>
-                <div className="group overflow-hidden border rounded-2xl p-6 md:p-8 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors">
+              <div
+                key={experience.title + index}
+                className="group overflow-hidden border rounded-2xl p-6 md:p-8 hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors"
+              >
                   <div className={`grid grid-cols-1 gap-6 ${experience.img ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
                     <div className={experience.img ? 'lg:col-span-2' : 'lg:col-span-1'}>
                       <div className="space-y-2">
@@ -82,7 +82,6 @@ export default function ExperienceSection() {
                     )}
                   </div>
                 </div>
-              </ScrollView>
             ))}
           </div>
         </div>

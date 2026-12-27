@@ -31,54 +31,52 @@ export default function ReferencesSection() {
   return (
     <section className="py-16 md:py-32" id="references">
       <div className="mx-auto max-w-6xl space-y-8 px-6 md:space-y-16">
-        <div className="relative z-10 mx-auto max-w-xl space-y-6 text-center md:space-y-12">
-          <ScrollView>
-            <h2 className="text-4xl font-medium lg:text-5xl">
-              References
-            </h2>
-          </ScrollView>
-          <ScrollView delay={0.2}>
-            <p className="text-muted-foreground">
-              Professional references available upon request. Below are my primary contacts who can speak to my work ethic and capabilities.
-            </p>
-          </ScrollView>
-        </div>
+        <ScrollView>
+          <div className="space-y-8 md:space-y-16">
+            <div className="relative z-10 mx-auto max-w-xl space-y-6 text-center md:space-y-12">
+              <h2 className="text-4xl font-medium lg:text-5xl">
+                References
+              </h2>
+              <p className="text-muted-foreground">
+                Professional references available upon request. Below are my primary contacts who can speak to my work ethic and capabilities.
+              </p>
+            </div>
 
-        <ScrollView delay={0.3}>
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-            {references.map((ref, index) => (
-              <Card key={ref.name} className="hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors">
-                <CardContent className="pt-6">
-                  <div className="flex items-start gap-4">
-                    <Avatar className="size-12 bg-primary/10">
-                      <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-                        {ref.initials}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="space-y-2 flex-1">
-                      <div>
-                        <h3 className="font-semibold">{ref.name}</h3>
-                        <p className="text-sm text-muted-foreground">{ref.role}</p>
-                      </div>
-                      <div className="space-y-1 text-sm">
-                        {ref.email && (
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <Mail className="size-3" />
-                            <span className="truncate">{ref.email}</span>
-                          </div>
-                        )}
-                        {ref.phone && (
-                          <div className="flex items-center gap-2 text-muted-foreground">
-                            <Phone className="size-3" />
-                            <span>{ref.phone}</span>
-                          </div>
-                        )}
+            <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+              {references.map((ref) => (
+                <Card key={ref.name} className="hover:bg-gray-50 dark:hover:bg-gray-900/50 transition-colors">
+                  <CardContent className="pt-6">
+                    <div className="flex items-start gap-4">
+                      <Avatar className="size-12 bg-primary/10">
+                        <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+                          {ref.initials}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="space-y-2 flex-1">
+                        <div>
+                          <h3 className="font-semibold">{ref.name}</h3>
+                          <p className="text-sm text-muted-foreground">{ref.role}</p>
+                        </div>
+                        <div className="space-y-1 text-sm">
+                          {ref.email && (
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <Mail className="size-3" />
+                              <span className="truncate">{ref.email}</span>
+                            </div>
+                          )}
+                          {ref.phone && (
+                            <div className="flex items-center gap-2 text-muted-foreground">
+                              <Phone className="size-3" />
+                              <span>{ref.phone}</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </ScrollView>
       </div>

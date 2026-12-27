@@ -7,7 +7,7 @@ export function ScrollView({
   children,
   stagger = false,
   delay = 0,
-  viewMargin = "0px 0px -200px 0px",
+  viewMargin = "0px 0px -40px 0px",
 }: {
   children: React.ReactNode;
   stagger?: boolean;
@@ -17,20 +17,20 @@ export function ScrollView({
   return (
     <InView
       variants={{
-        hidden: { opacity: 0, y: 20, filter: "blur(12px)" },
+        hidden: { opacity: 0, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: {
             delay: delay,
-            staggerChildren: stagger ? 0.09 : 0,
-            duration: 0.5,
+            staggerChildren: stagger ? 0.05 : 0,
+            duration: 0.4,
+            ease: [0.22, 1, 0.36, 1],
           },
         },
       }}
-      viewOptions={{ margin: viewMargin }}
-      transition={{ duration: 0.3, ease: "easeInOut" }}
+      viewOptions={{ once: true, margin: viewMargin }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </InView>
@@ -47,11 +47,11 @@ export function ScrollViewStaggerWrapper({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, scale: 0.8, filter: "blur(10px)" },
+        hidden: { opacity: 0, y: 8 },
         visible: {
           opacity: 1,
-          scale: 1,
-          filter: "blur(0px)",
+          y: 0,
+          transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
         },
       }}
       className={className}

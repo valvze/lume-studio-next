@@ -11,15 +11,15 @@ export const EXPERIENCE_LIST = [
     img: "/images/neobloc.png",
   },
   {
-    title: "Founder",
-    company: "Whitsunday Webstudio",
-    location: "Townsville",
-    period: "October 2025 - Present",
+    title: "Student in Medicine",
+    company: "Queensland Health",
+    location: "Bowen and Mackay",
+    period: "June 2026 - Present",
     description:
-      "Startup specialising in small business web solutions in the FNQ region.",
-    tags: ["Web Development", "Business", "Entrepreneurship", "Client Relations"],
-    url: "https://whitsundaywebstudio.org",
-    img: "/images/webstudio.png",
+      "Undertaking junior clinical roles in the Bowen and Mackay regions.",
+    tags: ["Medicine", "Clinical Rotations", "Healthcare"],
+    url: "https://www.health.qld.gov.au/",
+    img: "/images/Careers-Image.png",
   },
   {
     title: "Tutor",

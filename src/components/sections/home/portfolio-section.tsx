@@ -1,6 +1,5 @@
 "use client";
 import { ScrollView } from "@/components/scroll-view";
-import { motion } from "motion/react";
 import { PROJECTS_CONTENT, EDUCATION_CONTENT } from "@/content/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Lightbulb, Calendar } from "lucide-react";
@@ -13,18 +12,19 @@ export default function PortfolioSection() {
     >
       <div className="mx-auto max-w-5xl space-y-16 px-6">
         {/* Education Section */}
-        <div className="space-y-8">
-          <ScrollView>
+        <ScrollView>
+          <div className="space-y-8">
             <div className="flex items-center gap-3 justify-center">
               <GraduationCap className="size-8" />
               <h2 className="text-4xl font-semibold">Education</h2>
             </div>
-          </ScrollView>
 
-          <div className="space-y-6">
-            {EDUCATION_CONTENT.map((edu, index) => (
-              <ScrollView key={edu.institution} delay={index * 0.1}>
-                <div className="border rounded-2xl p-6 md:p-8 hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
+            <div className="space-y-6">
+              {EDUCATION_CONTENT.map((edu) => (
+                <div
+                  key={edu.institution}
+                  className="border rounded-2xl p-6 md:p-8 hover:bg-white dark:hover:bg-gray-900/50 transition-colors"
+                >
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                     <div className="space-y-2">
                       <h3 className="text-xl font-semibold">{edu.institution}</h3>
@@ -38,24 +38,25 @@ export default function PortfolioSection() {
                   </div>
                   <p className="mt-4 text-muted-foreground">{edu.description}</p>
                 </div>
-              </ScrollView>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollView>
 
         {/* Projects Section */}
-        <div className="space-y-8">
-          <ScrollView>
+        <ScrollView>
+          <div className="space-y-8">
             <div className="flex items-center gap-3 justify-center">
               <Lightbulb className="size-8" />
               <h2 className="text-4xl font-semibold">Projects</h2>
             </div>
-          </ScrollView>
 
-          <div className="flex flex-wrap justify-center gap-6">
-            {PROJECTS_CONTENT.map((project, index) => (
-              <ScrollView key={project.name} delay={index * 0.1}>
-                <div className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors w-full md:w-80">
+            <div className="flex flex-wrap justify-center gap-6">
+              {PROJECTS_CONTENT.map((project) => (
+                <div
+                  key={project.name}
+                  className="border rounded-2xl p-6 h-full hover:bg-white dark:hover:bg-gray-900/50 transition-colors w-full md:w-80"
+                >
                   <div className="space-y-4">
                     <div>
                       <h3 className="text-lg font-semibold">{project.name}</h3>
@@ -73,10 +74,10 @@ export default function PortfolioSection() {
                     </div>
                   </div>
                 </div>
-              </ScrollView>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollView>
       </div>
     </section>
   );

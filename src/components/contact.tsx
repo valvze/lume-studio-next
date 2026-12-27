@@ -43,24 +43,20 @@ export default function ContactSection() {
   return (
     <section className="py-16 md:py-32 bg-gray-50 dark:bg-transparent" id="contact">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="text-center space-y-6">
-          <ScrollView>
+        <ScrollView>
+          <div className="text-center space-y-6">
             <h2 className="text-4xl font-semibold lg:text-5xl">
               Get in Touch
             </h2>
-          </ScrollView>
-          <ScrollView delay={0.2}>
             <p className="max-w-2xl mx-auto text-muted-foreground">
               I&apos;m always open to discussing new opportunities, collaborations,
               or just having a chat. Feel free to reach out!
             </p>
-          </ScrollView>
-        </div>
+          </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-          {/* Contact Form */}
-          <div className="h-full">
-            <ScrollView delay={0.3}>
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+            {/* Contact Form */}
+            <div className="h-full">
               <Card className="p-6 md:p-8 h-full flex flex-col">
                 <h3 className="text-xl font-semibold mb-6">Send me a message</h3>
                 <form onSubmit={handleSubmit} className="space-y-4 flex-1 flex flex-col">
@@ -123,12 +119,10 @@ export default function ContactSection() {
                   </div>
                 </form>
               </Card>
-            </ScrollView>
           </div>
 
           {/* Contact Info Cards */}
           <div className="h-full">
-            <ScrollView delay={0.4}>
               <div className="flex flex-col gap-4 h-full justify-between">
                 <Card className="p-6 hover:bg-white dark:hover:bg-gray-900/50 transition-colors">
                   <Link href="mailto:parth.c.shah@gmail.com" className="flex items-center gap-4">
@@ -166,9 +160,9 @@ export default function ContactSection() {
                   </div>
                 </Card>
               </div>
-            </ScrollView>
           </div>
-        </div>
+          </div>
+        </ScrollView>
       </div>
     </section>
   );

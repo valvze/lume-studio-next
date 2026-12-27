@@ -10,17 +10,14 @@ const transitionVariants = {
   item: {
     hidden: {
       opacity: 0,
-      filter: "blur(12px)",
-      y: 12,
+      y: 8,
     },
     visible: {
       opacity: 1,
-      filter: "blur(0px)",
       y: 0,
       transition: {
-        type: "spring",
-        bounce: 0.3,
-        duration: 1.5,
+        duration: 0.45,
+        ease: [0.22, 1, 0.36, 1],
       },
     },
   },
@@ -37,22 +34,19 @@ export default function HeroSection() {
                 container: {
                   visible: {
                     transition: {
-                      delayChildren: 1,
+                      delayChildren: 0.1,
                     },
                   },
                 },
                 item: {
                   hidden: {
                     opacity: 0,
-                    y: 20,
                   },
                   visible: {
                     opacity: 1,
-                    y: 0,
                     transition: {
-                      type: "spring",
-                      bounce: 0.3,
-                      duration: 2,
+                      duration: 0.7,
+                      ease: "easeOut",
                     },
                   },
                 },
@@ -76,8 +70,8 @@ export default function HeroSection() {
             <div className="mx-auto max-w-7xl px-6">
               <div className="text-center sm:mx-auto lg:mr-auto lg:mt-0">
                 <TextEffect
-                  preset="fade-in-blur"
-                  speedSegment={0.3}
+                  preset="fade"
+                  speedSegment={0.5}
                   as="h1"
                   className="mt-8 text-balance text-5xl md:text-7xl lg:mt-16 xl:text-[5.25rem] font-semibold"
                 >
@@ -85,19 +79,19 @@ export default function HeroSection() {
                 </TextEffect>
                 <TextEffect
                   per="line"
-                  preset="fade-in-blur"
-                  speedSegment={0.3}
-                  delay={0.5}
+                  preset="fade"
+                  speedSegment={0.5}
+                  delay={0.1}
                   as="p"
                   className="mx-auto mt-8 max-w-2xl text-balance text-xl md:text-2xl text-muted-foreground"
                 >
-                  5th Year Medical Student
+                  6th Year Medical Student
                 </TextEffect>
                 <TextEffect
                   per="line"
-                  preset="fade-in-blur"
-                  speedSegment={0.3}
-                  delay={0.7}
+                  preset="fade"
+                  speedSegment={0.5}
+                  delay={0.2}
                   as="p"
                   className="mx-auto mt-6 max-w-3xl text-balance text-lg"
                 >
@@ -113,7 +107,7 @@ export default function HeroSection() {
                       visible: {
                         transition: {
                           staggerChildren: 0.05,
-                          delayChildren: 0.75,
+                          delayChildren: 0.25,
                         },
                       },
                     },
@@ -155,8 +149,8 @@ export default function HeroSection() {
                     container: {
                       visible: {
                         transition: {
-                          staggerChildren: 0.1,
-                          delayChildren: 1,
+                          staggerChildren: 0.05,
+                          delayChildren: 0.35,
                         },
                       },
                     },
